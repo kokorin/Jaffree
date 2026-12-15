@@ -151,7 +151,9 @@ public class FFmpegProgressReader implements TcpNegotiator {
                         // one per each output video stream:
                         // stream_0_0_q=29.0
                         // stream_0_1_q=29.0
-                        quality = ParseUtil.parseDouble(value);
+                        if (key.endsWith("_q")) {
+                            quality = ParseUtil.parseDouble(value);
+                        }
                         break;
                     }
 
