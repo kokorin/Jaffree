@@ -9,6 +9,7 @@ import com.github.kokorin.jaffree.ffprobe.FFprobeResult;
 import com.github.kokorin.jaffree.ffprobe.Stream;
 import org.junit.Assert;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.nio.file.Files;
@@ -198,6 +199,7 @@ public class FFmpegFilterTest {
         Assert.assertEquals(10.0, duration, 0.1);
     }
 
+    @Ignore("The macOS CI FFmpeg build lacks the drawtext filter")
     @Test
     public void drawTextWithSpecialCharacters() throws Exception {
         Path tempDir = Files.createTempDirectory("jaffree");

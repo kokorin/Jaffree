@@ -3,12 +3,27 @@ package com.github.kokorin.jaffree.ffmpeg;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class FFmpegProgressReaderTest {
+
+    @Test
+    public void psnrDoesNotOverwriteQuality() throws Exception {
+        List<FFmpegProgress> reports = new ArrayList<>();
+        FFmpegProgressReader reader = new FFmpegProgressReader(reports::add);
+        String report = "stream_0_0_q=29.0\n"
+                + "stream_0_0_psnr_y=41.20\n"
+                + "stream_0_0_psnr_all=40.15\n"
+                + "progress=end\n";
+        reader.readProgress(new ByteArrayInputStream(report.getBytes(StandardCharsets.US_ASCII)));
+
+        Assert.assertEquals((Double) 29.0, reports.get(0).getQ());
+    }
 
     @Test
     public void readProgress() throws Exception {
